@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>英文練習</title>
+<style>
+:root{color-scheme:light;--sky:#a9def2;--ink:#16324f;--red:#e8472f;--sun:#ffcb3d;--line:#c9d6de;--ok:#1d7a4c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 "Chalkboard SE","Comic Sans MS","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.1}h2{font-size:24px;margin:0 0 12px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;padding:8px 18px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+header{background:var(--sky)}
+.in{max-width:900px;margin:auto;padding:20px max(16px,4vw)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+nav button[aria-current=page]{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px;align-items:center}
+.hero svg{width:100%;height:auto}.hero p{margin:8px 0 16px}
+section{margin-bottom:32px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cats button{text-align:left;padding:12px 14px}
+.bar{display:block;height:8px;border-radius:4px;background:#e3eaee;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+small{font-size:15px;color:#4b6379}
+.track{height:64px;position:relative;border-bottom:3px solid var(--ink)}
+.track svg{position:absolute;bottom:2px;width:44px;transition:left .5s}
+@media(prefers-reduced-motion:reduce){.track svg{transition:none}}
+.q{font-size:26px;line-height:1.5;margin:14px 0 18px;overflow-wrap:anywhere}
+.opts{display:grid;gap:10px}.opts button{text-align:left;font-size:21px}
+.toks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.toks button{font-size:20px;padding:6px 14px}
+.toks .on{background:var(--sun)}.toks button:disabled{opacity:.25}
+.line{min-height:62px;border-bottom:3px solid var(--ink)}
+input[type=text]{width:100%;font-size:22px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;margin-bottom:12px}
+.fb{margin-top:18px;padding:16px;border-radius:12px;background:#fff3cc}.fb.ok{background:#d9f2e4}
+.fb b{font-size:22px}.fb p{margin:6px 0}
+.rule{background:#eaf7fc;padding:14px 16px;border-radius:12px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+ul.list{list-style:none;padding:0;margin:0 0 16px}ul.list li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.paper{font-size:17px}.paper h2{text-align:center;margin-top:20px}.paper h3{margin:18px 0 8px}
+.paper ol{margin:0;padding-left:42px}.paper li{margin:8px 0;break-inside:avoid}
+.bank{border:1.5px solid var(--ink);padding:6px 12px;display:flex;flex-wrap:wrap;gap:4px 24px}
+.wl{border-bottom:1.5px solid var(--ink);height:34px}
+@media(max-width:560px){.hero{grid-template-columns:1fr 96px}h1{font-size:28px}}
+@media print{header,.no{display:none!important}.in{max-width:none;padding:0}.paper{font-size:14pt;color:#000}.paper h3{break-after:avoid}.ans{break-before:page;font-size:12pt}.ans li{margin:3px 0}.ans h3{margin:8px 0 2px}@page{margin:15mm}}
+</style></head><body>
+<header><div class="in"><h1>英文練習</h1><nav id="nav"></nav></div></header>
+<main class="in" id="app"></main>
+<script>
+{
+/* ===== 題庫：[ ] 內是句子填空的答案；! 代表考卷已答對過，從補字母開始 ===== */
+const WORDS=`
+@3|w|交通工具
+skateboard|滑板|I ride my [skateboard] in the park.
+ferry|渡輪|We take the [ferry] to the island.
+helicopter|直升機|The [helicopter] can fly straight up.
+subway|地鐵|The [subway] runs under the city.
+hot air balloon|熱氣球|We can see the town from a [hot air balloon].
+scooter!|小型摩托車|My aunt rides her [scooter] to work.
+sailboat!|帆船|The wind moves the [sailboat].
+truck!|卡車|The big [truck] carries many boxes.
+motorcycle|摩托車|My uncle rides a big [motorcycle].
+@3|w|地方和飛行
+land!|陸地|Frogs can live in water and on [land].
+top!|頂端；山頂|There is snow on the [top] of the mountain.
+lane|車道；小路；巷弄|Ride your bike in the bike [lane].
+bus stop|公車站|We wait for the bus at the [bus stop].
+pilot!|飛行員|The [pilot] flies the airplane.
+gas|瓦斯；氣體；汽油|The car needs [gas] to go.
+@3|w|生活東西
+spaghetti!|義大利麵|I eat [spaghetti] with a fork.
+cereal!|玉米脆片|I put milk on my [cereal].
+pair!|一雙；一對|I have a new [pair] of shoes.
+fable!|寓言故事|This [fable] is about a fox and a crow.
+basket!|籃子|There are ten eggs in the [basket].
+second!|秒；第二的|There are sixty [seconds] in a minute.
+thousand|千|Ten hundreds make one [thousand].
+paw|爪子|My dog hurt its [paw].
+@3|w|形容詞和副詞
+favorite|最喜愛的|Blue is my [favorite] color.
+careful|小心的；仔細的|Be [careful]! The road is wet.
+exciting!|令人興奮的|The game was very [exciting].
+colorful!|鮮豔的|A rainbow is [colorful].
+modern|現代的|This new building looks [modern].
+clever|聰明的|The [clever] boy can answer hard questions.
+slowly!|緩慢地|Turtles walk [slowly].
+along!|沿著；向前|We walk [along] the beach.
+@3|w|動詞
+move#n|動作（名詞）|That was a great dance [move]!
+move#v|移動（動詞）|Please [move] your chair to the window.
+travel!|旅行|They [travel] to Japan every winter.
+park!|停車|You can [park] your car here.
+light|點燃|Mom uses a match to [light] the candles.
+heat|加熱|Dad will [heat] the soup for dinner.
+blow!|吹動|The strong winds [blow] the leaves away.
+@3|p|片語
+go on vacation|去度假|We [go on vacation] every summer.
+pedal uphill|踩踏板往上坡去|It is hard to [pedal uphill] on a bike.
+coast downhill|往下坡滑行|It is fast and easy to [coast downhill] on a bike.
+get on|上車|The bus is here. Let's [get on]!
+get off|下車|This is our stop. We need to [get off] the bus.
+@3|r|認讀字
+transportation|運輸工具；運輸；交通
+balloonist|乘熱氣球飛行者
+typical|典型的
+system|系統
+international|國際性的
+@4|w|食物和動物
+potato chips|洋芋片|The [potato chips] are thin and salty.
+pepper|胡椒、辣椒|Put some salt and [pepper] on the egg.
+ice cream|冰淇淋|The [ice cream] is cold and sweet.
+cookie|餅乾|I want one more [cookie] with my milk.
+tongue|舌頭|We taste food with our [tongue].
+skin|皮膚|We feel things with our [skin].
+kitten|小貓|A baby cat is a [kitten].
+seal|海豹|The [seal] swims in the cold sea.
+spider|蜘蛛|A [spider] has eight legs.
+@4|w|五感和聲音
+listen!|聽|I [listen] to music every night.
+feel|感覺|The kittens [feel] soft.
+smell!|聞起來；聞|I can [smell] the flowers with my nose.
+taste|品嚐；嚐起來|The lemons [taste] sour.
+sound|聽起來|The drums [sound] loud.
+touch!|觸摸|Don't [touch] the hot pan!
+quiet!|安靜的|Please be [quiet] in the library.
+loud!|大聲的、吵鬧的|The music is too [loud]. Turn it down.
+@4|w|味道
+delicious|美味的|This cake is [delicious]! I want more.
+terrible!|糟糕的|The old milk tastes [terrible].
+salty!|鹹的|Sea water is [salty].
+bitter!|苦的|The medicine is [bitter].
+sour!|酸的|Lemons are [sour].
+spicy!|辣的|The hot chili soup is [spicy].
+sweet!|甜的|Honey is [sweet].
+@4|w|觸感和外觀
+smooth!|光滑的|The glass is flat and [smooth].
+rough!|粗糙的|The tree's skin is [rough].
+beautiful!|美麗的|The princess is [beautiful].
+ugly!|醜的|The [ugly] duckling became a pretty swan.
+hard|硬的|The rock is very [hard].
+soft!|柔軟的|My pillow is [soft].
+sticky!|黏的|The candy makes my hands [sticky].
+dry!|乾的|Use a towel to get [dry].
+old!|老的、舊的|My grandpa is [old].
+@4|p|片語
+hundreds of|數百的|There are [hundreds of] books in the library.
+in front of|在…前面|The teacher stands [in front of] the class.
+at the same time|同時|They talk [at the same time], so I can't hear them.
+@4|r|識讀字
+fantastic|極好的
+amazing|令人驚奇的
+whisker|鬍鬚、觸鬚
+chameleon|變色龍
+meter|公尺
+kilometer|公里
+alive|活著的
+different|不同的`;
+const FORMS=[["move","moved","moved"],["travel","traveled","traveled"],["park","parked","parked"],["light","lit","lit"],["heat","heated","heated"],["blow","blew","blown"]];
+const RULES={
+1:{n:"動詞加 s 和 do／does",u:3,h:"he、she、it、一個人 → 動詞加 s，用 does／doesn't。I、you、we、they → 用 do／don't，動詞不加 s。",e:"My brother rides his bike. / I do, too. / She doesn't. She walks."},
+2:{n:"but 和 and",u:3,h:"前後不一樣用「, but」，but 前面有逗號。前後同方向用 and。",e:"I take the bus, but my dad takes the subway."},
+3:{n:"感官動詞",u:4,h:"看、聞、嚐、聽、摸起來：looks、smells、tastes、sounds、feels。東西有很多個時，動詞不加 s。",e:"The apple tastes sweet. / The rabbits feel soft."},
+4:{n:"比較級和最高級",u:4,h:"兩個比：-er + than。三個以上比：the + -est。the 不能漏！",e:"A tiger is bigger than a cat. / Amy is the tallest girl."},
+5:{n:"was／were",u:4,h:"過去的事：一個用 was，很多個和 we、you、they 用 were。沒有：wasn't a、weren't any。In 2008 後面要逗號。",e:"In 2008, there were two parks."},
+6:{n:"had／didn't have",u:4,h:"過去有：had。過去沒有：didn't have。didn't 後面一定用原形 have。",e:"Grandpa had black hair. / We didn't have a car."}};
+/* c 選擇（第一個是答案）f 填空 x 改錯 o 重組 m 造句。第 3 欄 1 = 混合題。新題請加在該規則最後，進度才對得上 */
+const GRAMMAR=[
+[1,'c',0,"My dad ___ to work every day.",["drives","drive","driving"]],
+[1,'c',0,"A: I take the bus to school.　B: I ___, too.",["do","does","am"]],
+[1,'f',1,"My sister ___ her scooter to school. (ride)",["rides"]],
+[1,'f',0,"A: My mom cooks every day.　B: My mom ___. We eat out.",["doesn't"]],
+[1,'x',1,"My uncle ride a motorcycle to work.","ride","rides"],
+[1,'x',0,"My brother and I doesn't walk to school.","doesn't","don't"],
+[1,'x',0,"My aunt don't like milk.","don't","doesn't"],
+[1,'o',1,"我姑姑騎她的滑板去公園。","My aunt rides her skateboard to the park."],
+[1,'o',0,"Tomas 不走路上學。他搭公車。","Tomas doesn't walk to school. He takes the bus."],
+[1,'m',1,"How does Lisa go to work?（she / ride / her scooter）",["She rides her scooter to work."]],
+[1,'m',0,"Does Ken walk to school?（No / take the bus，先簡答再詳答）",["No, he doesn't. He takes the bus to school.","No, he doesn't. He takes the bus."]],
+[2,'c',0,"I like dogs, ___ my sister likes cats.",["but","and","or"]],
+[2,'c',0,"They are tired, but we ___.",["aren't","don't","won't"]],
+[2,'f',0,"Amy is kind ___ friendly.（but／and）",["and"]],
+[2,'f',1,"The boy likes spaghetti, but the girl ___ cereal. (like)",["likes"]],
+[2,'x',0,"My mom takes the bus, but my dad drive to work.","drive","drives"],
+[2,'x',0,"Lucy was clever but friendly.","but","and"],
+[2,'o',1,"我走路上學，但是我姊姊搭地鐵。","I walk to school, but my sister takes the subway."],
+[2,'o',0,"他們吃魚，但是我們吃雞肉。","They eat fish, but we eat chicken."],
+[2,'m',0,"Kelly / want a cat ; Helen / a dog",["Kelly wants a cat, but Helen wants a dog."]],
+[2,'m',1,"My mom / like spaghetti ; my dad / cookies",["My mom likes spaghetti, but my dad likes cookies."]],
+[2,'m',0,"Kenny / play baseball ; Paul / tennis",["Kenny plays baseball, but Paul plays tennis."]],
+[3,'c',1,"The pizza ___ delicious.",["tastes","taste","tasting"]],
+[3,'c',0,"How ___ the rabbits feel?",["do","does","is"]],
+[3,'f',1,"The drum ___ loud. (sound)",["sounds"]],
+[3,'f',0,"How ___ the soup taste?（do／does）",["does"]],
+[3,'x',1,"The kittens feels soft.","feels","feel"],
+[3,'x',0,"The dress look beautiful.","look","looks"],
+[3,'o',1,"這顆檸檬嚐起來很酸。","The lemon tastes sour."],
+[3,'o',0,"這些花聞起來如何？","How do the flowers smell?"],
+[3,'m',1,"How does the rock feel?（it / rough）",["It feels rough."]],
+[3,'m',1,"How do the cookies taste?（they / sweet）",["They taste sweet."]],
+[4,'c',0,"A train is ___ than a bus.",["faster","fast","fastest"]],
+[4,'c',0,"This cake is ___ in the shop.",["the cheapest","cheapest","cheaper"]],
+[4,'f',0,"July is the ___ month of the year. (hot)",["hottest"]],
+[4,'f',1,"The drum is ___ than the bell. (loud)",["louder"]],
+[4,'x',0,"My bag is heaviest than yours.","heaviest","heavier"],
+[4,'x',0,"Amy is the taller girl in her class.","taller","tallest"],
+[4,'o',0,"藍鯨是世界上最大的動物。","The blue whale is the largest animal in the world."],
+[4,'o',1,"這輛卡車比那輛摩托車大。","The truck is bigger than the motorcycle."],
+[4,'m',0,"Tree A: 5 m　Tree B: 9 m　Tree C: 3 m（tallest）",["Tree B is the tallest.","Tree B is the tallest tree."]],
+[4,'m',0,"The red pen is 15 cm. The blue pen is 10 cm.（longer）",["The red pen is longer than the blue pen."]],
+[4,'m',0,"Ann: 7 歲　Ben: 9 歲　Cody: 12 歲（youngest）",["Ann is the youngest."]],
+[5,'c',0,"There ___ three parks in the town in 1958.",["were","was","are"]],
+[5,'c',0,"There weren't ___ trams in 2008.",["any","a","some"]],
+[5,'f',0,"It ___ rainy yesterday.",["was"]],
+[5,'f',1,"The potato chips ___ salty yesterday.",["were"]],
+[5,'x',0,"They was at the park yesterday.","was","were"],
+[5,'x',0,"There weren't a cinema in 1958.","weren't","wasn't"],
+[5,'o',1,"公園前面以前有一個公車站。","There was a bus stop in front of the park."],
+[5,'o',0,"昨天晚上我們很開心。","We were happy last night."],
+[5,'m',0,"in 2008 / two parks（✓）",["In 2008, there were two parks.","There were two parks in 2008."]],
+[5,'m',0,"in 1958 / cinema（✗）",["In 1958, there wasn't a cinema.","There wasn't a cinema in 1958."]],
+[5,'m',0,"in 2010 / trams（✗）",["In 2010, there weren't any trams.","There weren't any trams in 2010."]],
+[6,'c',0,"Jenny ___ long hair when she was five.",["had","has","have"]],
+[6,'c',0,"Kevin ___ a bike when he was young.",["didn't have","didn't had","wasn't have"]],
+[6,'f',0,"Grandpa ___ black hair when he was young.（✓ have）",["had"]],
+[6,'f',1,"We ___ a scooter ten years ago.（✗ have，兩個字）",["didn't have"]],
+[6,'x',0,"He didn't had many toys.","had","have"],
+[6,'x',1,"She has a kitten last year.","has","had"],
+[6,'o',0,"Bob 以前沒有棕色頭髮。","Bob didn't have brown hair."],
+[6,'o',1,"我們小時候有一隻小貓。","We had a kitten when we were children."],
+[6,'m',0,"They / a car / ten years ago（✗）",["They didn't have a car ten years ago.","Ten years ago, they didn't have a car."]],
+[6,'m',1,"Lisa / a skateboard / last year（✓）",["Lisa had a skateboard last year.","Last year, Lisa had a skateboard."]]
+];
+/* ===== 建立題目 ===== */
+const ITEMS=[],CATS=[];let head;
+for(const l of WORDS.trim().split("\n")){
+  if(l[0]=="@"){const[u,k,g]=l.slice(1).split("|");head={u:+u,k,cat:k+u+g};CATS.push({id:head.cat,k,u:+u,n:g});continue}
+  const[raw,zh,s]=l.split("|"),en=raw.replace(/!|#.*/g,"");
+  ITEMS.push({...head,id:"w"+head.u+raw.replace("!",""),en,zh,s,b:raw.includes("!")?2:0});
+}
+FORMS.forEach(f=>ITEMS.push({id:"f"+f[0],k:"v",u:3,cat:"w3動詞",f}));
+const cnt={};
+GRAMMAR.forEach(([r,t,mix,q,a,b])=>{cnt[r]=(cnt[r]||0)+1;ITEMS.push({id:`g${r}-${cnt[r]}`,k:"g",r,t,mix,q,a,b,u:RULES[r].u,cat:"g"+r})});
+for(const r in RULES)CATS.push({id:"g"+r,k:"g",u:RULES[r].u,n:RULES[r].n,r});
+const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const MODES={w:["e2z","z2e","gap","cloze","spell"],p:["e2z","z2e","cloze"],r:["e2z","z2e"],v:["form"],g:["g"]};
+/* ===== 進度 ===== */
+const KEY="english-practice-v1",GAPS=[1,3,7];
+let S={items:{},log:[]};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.items)S=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const st=i=>S.items[i.id]||{lv:i.k=="w"?i.b:0,s:0,due:0,bad:0,last:0,done:0};
+function record(i,res){ // res: 2 對 1 改對 0 錯
+  const x={...st(i)},t=today(),top=MODES[i.k].length-1;
+  if(res==2){if(x.last!=t){x.s++;x.done=x.s>=3&&x.lv>=top?1:0;x.due=t+(x.done?30:GAPS[Math.min(x.s-1,2)]);x.lv=Math.min(top,x.lv+1)}}
+  else{x.s=0;x.done=0;x.due=t+1;if(!res){x.bad++;x.lv=Math.max(0,x.lv-1)}}
+  x.last=t;S.items[i.id]=x;save();
+}
+/* ===== 工具 ===== */
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const toks=s=>s.match(/[\w'’:]+|[.,?!]/g);
+const join=a=>a.join(" ").replace(/ ([.,?!])/g,"$1");
+const mixed=s=>{const a=toks(s);let b;let n=0;do b=shuf(a);while(join(b)==s&&n++<9);return b};
+const norm=s=>s.replace(/[’‘`]/g,"'").replace(/，/g,",").replace(/。/g,".").replace(/？/g,"?").replace(/\b(do|does|did|was|were|is|are) not\b/gi,"$1n't").replace(/\s*([.,?!])\s*/g,"$1 ").replace(/\s+/g," ").trim();
+const gap=w=>w.split(" ").map(x=>x.length<3?x[0]+"_".repeat(x.length-1):x[0]+" "+"_ ".repeat(x.length-2)+x.at(-1)).join("　");
+const cloze=i=>i.s.replace(/\[.*?\]/,"______"),clozeA=i=>i.s.match(/\[(.*?)\]/)[1];
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const spk=t=>`<button data-say="${esc(t)}">聽發音</button>`;
+const others=(i,f)=>{const seen=new Set([f(i)]),out=[];
+  for(const x of [...shuf(ITEMS.filter(x=>x.cat==i.cat)),...shuf(ITEMS.filter(x=>x.k==i.k)),...shuf(ITEMS.filter(x=>x.k=="w"))])if(x.en&&x.en!=i.en&&!seen.has(f(x))&&out.length<3){seen.add(f(x));out.push(f(x))}return out};
+function makeQ(i){
+  const m=MODES[i.k][Math.min(st(i).lv,MODES[i.k].length-1)],Q={i,m,t:"f",kind:i.k=="g"?"文法":i.k=="p"?"片語":"單字"};
+  if(m=="e2z")Object.assign(Q,{t:"c",ask:"選出中文意思",q:i.en,a:[i.zh],o:shuf([i.zh,...others(i,x=>x.zh)]),snd:i.en});
+  if(m=="z2e")Object.assign(Q,{t:"c",ask:"選出英文",q:i.zh,a:[i.en],o:shuf([i.en,...others(i,x=>x.en)])});
+  if(m=="gap")Object.assign(Q,{ask:"補上字母，寫出整個字",q:`${i.zh}　${gap(i.en)}`,a:[i.en]});
+  if(m=="cloze")Object.assign(Q,{ask:`填入「${i.zh}」`,q:cloze(i),a:[clozeA(i)]});
+  if(m=="spell")Object.assign(Q,{ask:"拼出英文",q:i.zh,a:[i.en]});
+  if(m=="form")Object.assign(Q,{ask:"寫出過去式和過去分詞，中間空一格",q:`${i.f[0]} → ____ → ____`,a:[i.f[1]+" "+i.f[2]]});
+  if(m=="g"){
+    if(i.t=="c")Object.assign(Q,{t:"c",ask:"選出正確答案",q:i.q,a:[i.a[0]],o:shuf(i.a)});
+    if(i.t=="f")Object.assign(Q,{ask:"填空",q:i.q.replace("___","______"),a:i.a});
+    if(i.t=="x")Object.assign(Q,{t:"x",ask:"點出錯的字，再寫出正確的字",q:i.q,a:[i.b],bad:i.a});
+    if(i.t=="o")Object.assign(Q,{t:"o",ask:"排出句子，標點也要放",q:i.q,a:[i.a],tk:mixed(i.a),pick:[]});
+    if(i.t=="m")Object.assign(Q,{t:"m",ask:"寫出完整句子，注意大寫、逗號、句點",q:i.q,a:i.a});
+  }
+  return Q;
+}
+/* 找出哪裡寫錯；near = 只差一點，可再試一次 */
+function diagnose(u,a){
+  const low=s=>s.toLowerCase(),np=s=>s.replace(/[.,?!]/g,"").trim();
+  if(!u)return{m:"還沒寫答案",near:1};
+  if(low(np(u))==low(np(a))){const m=[];
+    if(/[.?!]$/.test(a)&&u.at(-1)!=a.at(-1))m.push("句尾標點");
+    if((u.match(/,/g)||[]).length!=(a.match(/,/g)||[]).length)m.push("逗號");
+    if(np(u)!=np(a))m.push("大小寫");
+    return{m:"只差一點！檢查："+(m.join("、")||"標點位置"),near:1}}
+  const U=low(np(u)).split(" "),A=low(np(a)).split(" "),miss=[...A],extra=[];
+  U.forEach(w=>{const k=miss.indexOf(w);k<0?extra.push(w):miss.splice(k,1)});
+  if(!miss.length&&!extra.length)return{m:"字都對了，順序再看看",near:1};
+  if(miss.length==1&&extra.length==1){const[x]=extra,[y]=miss;
+    if(y==x+"s"||y==x+"es")return{m:`「${x}」少了 s`,near:1};
+    if(x==y+"s"||x==y+"es")return{m:`「${x}」不用加 s`,near:1};
+    if(A.length>1)return{m:`檢查「${x}」這個字`,near:1}}
+  if(!extra.length&&A.length>2)return{m:`少了 ${miss.length} 個字`,near:miss.length<3};
+  if(!miss.length)return{m:`多寫了「${extra.join(" ")}」`,near:1};
+  return{m:"",near:0};
+}
+/* ===== 出一回練習：複習 4、新內容 6、混合 2 ===== */
+let R=null,view="home";
+const isDue=i=>{const x=S.items[i.id];return x&&!x.done&&x.due<=today()};
+const uniq=a=>[...new Set(a)];
+function build(cat){
+  const t=today(),c=CATS.find(x=>x.id==cat);
+  const rev=shuf(ITEMS.filter(isDue)).sort((a,b)=>st(b).bad-st(a).bad).slice(0,4),need=10-rev.length;
+  const own=shuf(ITEMS.filter(i=>i.cat==cat&&!rev.includes(i))).sort((a,b)=>st(a).last-st(b).last||0);
+  let fresh;
+  if(c.k=="g"){const easy=own.filter(i=>"cf".includes(i.t)),hard=own.filter(i=>"xom".includes(i.t));
+    const h=hard.slice(0,Math.ceil(need*2/3)),e=easy.slice(0,need-h.length);
+    fresh=[...e,...h].sort((a,b)=>"cfxom".indexOf(a.t)-"cfxom".indexOf(b.t))}
+  else fresh=own.slice(0,need);
+  const mix=shuf(ITEMS.filter(i=>i.mix&&i.cat!=cat&&!rev.includes(i)&&st(i).last!=t)).slice(0,2);
+  start(uniq([...rev,...fresh,...mix]),cat);
+}
+function start(items,cat){R={list:items.map(makeQ),n:items.length,p:0,ok:0,cat,fb:null,tries:0};view="quiz";draw()}
+const ORDER=["w","g","w","g","p"],WEAK=["g1","g4","g5","g2","g6","g3"];
+function suggest(){
+  const k=ORDER[S.log.length%ORDER.length],list=k=="g"?WEAK.map(id=>CATS.find(c=>c.id==id)):CATS.filter(c=>c.k==k);
+  const left=c=>ITEMS.filter(i=>i.cat==c.id&&!S.items[i.id]).length;
+  return list.find(left)||list.sort((a,b)=>pct(a.id)-pct(b.id))[0];
+}
+const pct=cat=>{const a=ITEMS.filter(i=>i.cat==cat);return Math.round(a.reduce((n,i)=>n+(st(i).done?1:Math.min(st(i).s,2)/3),0)/a.length*100)};
+/* ===== 畫面 ===== */
+const BALLOON=`<svg viewBox="0 0 100 140" aria-hidden="true"><path d="M50 4C22 4 6 25 6 48c0 24 24 38 34 56h20c10-18 34-32 34-56C94 25 78 4 50 4Z" fill="#e8472f"/><path d="M50 4C36 4 29 26 29 48c0 24 9 38 14 56h14c5-18 14-32 14-56C71 26 64 4 50 4Z" fill="#ffcb3d"/><path d="M94 48C94 25 78 4 50 4c22 8 32 26 30 46-2 22-16 36-24 54h4c10-18 34-32 34-56Z" fill="#b93320"/><path d="M41 104l2 14M59 104l-2 14" stroke="#16324f" stroke-width="2"/><rect x="38" y="117" width="24" height="18" rx="4" fill="#8a5a33"/><path d="M38 124h24" stroke="#5e3b1f" stroke-width="2"/></svg>`;
+const NAV=[["home","練習"],["book","錯題本"],["paper","週末考卷"],["prog","進度備份"]];
+function draw(){
+  $("#nav").innerHTML=NAV.map(([v,n])=>`<button data-nav="${v}" ${view==v?'aria-current="page"':""}>${n}</button>`).join("");
+  ({home,quiz,book,paper,prog,end})[view]();
+}
+const wrongs=()=>ITEMS.filter(i=>{const x=S.items[i.id];return x&&x.bad&&!x.done}).sort((a,b)=>st(b).bad-st(a).bad);
+const catBtn=c=>`<button data-cat="${c.id}"><b>${c.n}</b><br><small>Unit ${c.u}・${ITEMS.filter(i=>i.cat==c.id).length} 題</small><span class="bar"><i style="width:${pct(c.id)}%"></i></span></button>`;
+function home(){
+  const s=suggest(),due=ITEMS.filter(isDue).length,kn={w:"單字",p:"片語",g:"文法"};
+  app.innerHTML=`<section class="hero"><div><h2>今天練：${kn[s.k]}「${s.n}」</h2><p>每次 7～12 題，10～15 分鐘。${due?`有 ${due} 題到了複習時間。`:""}</p><button class="go" data-cat="${s.id}">開始</button></div>${BALLOON}</section>`+
+  [["單字",c=>c.k=="w"],["片語",c=>c.k=="p"],["文法",c=>c.k=="g"],["認讀字（看得懂就好）",c=>c.k=="r"]].map(([n,f])=>`<section><h2>${n}</h2><div class="cats">${CATS.filter(f).map(c=>catBtn(c.k=="g"?{...c,u:c.r==4||c.r==6?"4（Grammar Friends）":c.u}:c)).join("")}</div></section>`).join("");
+}
+function quiz(){
+  const Q=R.list[R.p],i=Q.i,rule=i.k=="g"?RULES[i.r]:null,fb=R.fb;
+  let body="";
+  if(Q.t=="c")body=`<div class="opts">${Q.o.map((o,k)=>`<button data-opt="${k}" ${fb?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+  if(Q.t=="x")body=`<div class="toks">${toks(Q.q).map((w,k)=>/[.,?!]/.test(w)?`<span>${w}</span>`:`<button type="button" data-tok="${k}" class="${Q.sel==k?"on":""}">${esc(w)}</button>`).join("")}</div>`;
+  if(Q.t=="o")body=`<div class="toks line">${Q.pick.map((k,n)=>`<button data-un="${n}">${esc(Q.tk[k])}</button>`).join("")}</div><div class="toks">${Q.tk.map((w,k)=>`<button data-pick="${k}" ${Q.pick.includes(k)?"disabled":""}>${esc(w)}</button>`).join("")}</div>${fb?"":`<button class="go" data-check>檢查</button>`}`;
+  if("fxm".includes(Q.t))body+=`<form id="f"><input type="text" id="ans" aria-label="答案" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${esc(Q.u||"")}" ${fb?"readonly":""}>${fb?"":`<button class="go">檢查</button>`}</form>`;
+  const ex=i.en?`<p>${esc(i.en)}　${esc(i.zh)}</p>${i.s?`<p>${esc(i.s.replace(/[\[\]]/g,""))}</p>`:""}`:"";
+  const full=Q.t=="x"?`${esc(Q.bad)} → ${esc(Q.a[0])}`:Q.m=="form"?i.f.join(" / "):esc(Q.a[0]);
+  app.innerHTML=`<div class="track" role="img" aria-label="進度 ${R.p} / ${R.list.length}">${BALLOON.replace("<svg",`<svg style="left:calc(${R.p/R.list.length} * (100% - 44px))"`)}</div>
+  <p style="margin-top:12px"><small>第 ${R.p+1} 題，共 ${R.list.length} 題・${Q.kind}${Q.again?"・再練一次":""}</small></p>
+  <p>${esc(Q.ask)}</p>${Q.t=="x"?"":`<div class="q">${esc(Q.q)}</div>`}${Q.snd?`<p style="margin-bottom:12px">${spk(Q.snd)}</p>`:""}${body}
+  ${R.tip?`<div class="fb" role="status">${esc(R.tip)}<br>再試一次。</div>`:""}
+  ${fb?`<div class="fb ${fb.res?"ok":""}" role="status"><b>${fb.res==2?"答對了！":fb.res?"改對了！":"正確答案："}</b><p><b>${full}</b></p>${fb.m?`<p>${esc(fb.m)}</p>`:""}${fb.res<2&&rule?`<p>${rule.h}</p>`:""}${ex}<div class="row">${i.k=="v"?"":spk(i.en||(Q.t=="x"?Q.q.replace(Q.bad,Q.a[0]):/^[A-Z]/.test(Q.a[0])&&"om".includes(Q.t)?Q.a[0]:Q.q.replace(/_+/,Q.a[0]).replace(/[（(].*?[）)]/g,"").replace(/\b[AB]: /g,"")))}<button class="go" id="next">下一題</button></div></div>`:""}`;
+  if(rule&&!fb&&R.cat==i.cat&&!R.shown){app.insertAdjacentHTML("afterbegin",`<div class="rule"><b>${rule.n}</b><p>${rule.h}</p><p>${esc(rule.e)}</p></div>`)}
+  const f=$("#next")||$("#ans");if(f)f.focus({preventScroll:!fb});
+}
+function answer(u){
+  const Q=R.list[R.p];if(R.fb)return;Q.u=u;
+  const v=norm(u),sent="om".includes(Q.t),key=s=>{s=norm(s);if(Q.m=="form")s=s.replace(/[\/,]/g," ").replace(/\s+/g," ").trim();return sent?s:s.toLowerCase().replace(/[.]$/,"")};
+  let right=Q.a.some(a=>key(a)==key(v)),m="";
+  if(Q.t=="x"&&right){const w=Q.sel==null?"":toks(Q.q)[Q.sel];if(w!=Q.bad){right=false;m=w?"再看看，錯的不是這個字":"先點出錯的字"}}
+  if(!right&&Q.t!="c"){
+    const d=m?{m,near:1}:Q.a.map(a=>diagnose(sent?v:v.toLowerCase(),norm(a))).sort((a,b)=>b.near-a.near)[0];m=d.m;
+    if(d.near&&!R.tries){R.tries=1;R.tip=m;return quiz()}
+  }
+  const res=right?(R.tries?1:2):0;
+  if(!Q.again){record(Q.i,res);if(res)R.ok++;if(!res)R.redo=[...(R.redo||[]),Q.i]}
+  R.tip=null;R.fb={res,m:right?"":m};R.shown=1;quiz();
+}
+function next(){
+  R.p++;R.fb=null;R.tries=0;R.tip=null;
+  if(R.p>=R.list.length&&R.redo){R.list.push(...R.redo.map(i=>({...makeQ(i),again:1})));R.redo=null}
+  if(R.p>=R.list.length){S.log.push({d:today(),cat:R.cat,ok:R.ok,n:R.n});save();view="end"}
+  draw();
+}
+function end(){app.innerHTML=`<section class="hero"><div><h2>完成！答對 ${R.ok} 題，共 ${R.n} 題</h2><p>${R.ok==R.n?"全部答對，太棒了！":"答錯的題目明天會再出現。"}</p><button class="go" data-nav="home">回首頁</button></div>${BALLOON}</section>`}
+const label=i=>i.k=="g"?`${RULES[i.r].n}：${i.q}`:i.k=="v"?i.f.join(" / "):`${i.en}　${i.zh}`;
+function book(){
+  const w=wrongs();
+  app.innerHTML=`<section><h2>錯題本</h2>${w.length?`<p style="margin-bottom:12px"><button class="go" id="redo">練錯題（最多 12 題）</button></p><ul class="list">${w.map(i=>`<li><span>${esc(label(i))}</span><small>錯 ${st(i).bad} 次</small></li>`).join("")}</ul>`:"<p>目前沒有錯題。做完練習後，答錯的題目會收在這裡。</p>"}</section>`;
+}
+let P=null,unit="all";
+function makePaper(){
+  const inU=i=>unit=="all"||i.u==unit,rank=a=>a.map(i=>[i,(st(i).bad?.6:0)+Math.random()]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  const w=[];for(const i of rank(ITEMS.filter(i=>i.k=="w"&&inU(i))))if(w.length<8&&!w.some(x=>x.en==i.en))w.push(i);
+  const pa=[];for(const i of w)if(pa.length<5&&!pa.some(x=>x.cat==i.cat))pa.push(i);for(const i of w)if(pa.length<5&&!pa.includes(i))pa.push(i);
+  const p=rank(ITEMS.filter(i=>i.k=="p"&&inU(i))).slice(0,3),g=t=>rank(ITEMS.filter(i=>i.k=="g"&&i.t==t&&inU(i))).slice(0,3);
+  const o=g("o");P={a:pa,b:w.filter(i=>!pa.includes(i)),p,x:g("x"),o,om:o.map(i=>mixed(i.a)),m:g("m")};
+  P.ba=shuf(P.a.map(clozeA));P.bp=shuf(p.map(clozeA));
+}
+function paper(){
+  if(!P)makePaper();
+  let n=1;const ol=(a,f)=>{const h=`<ol start="${n}">${a.map((i,k)=>`<li>${f(i,k)}</li>`).join("")}</ol>`;n+=a.length;return h};
+  const bank=a=>`<div class="bank">${a.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`,wl=`<div class="wl"></div>`;
+  const qs=`<h3>A. 選字填空（單字）</h3>${bank(P.ba)}${ol(P.a,i=>esc(cloze(i)))}<h3>B. 看中文拼單字</h3>${ol(P.b,i=>`${esc(i.zh)}　________________`)}<h3>C. 選片語填空</h3>${bank(P.bp)}${ol(P.p,i=>esc(cloze(i)).replace("______","________________"))}<h3>D. 圈出錯的字並改正</h3>${ol(P.x,i=>`____________　${esc(i.q)}`)}<h3>E. 重組句子</h3>${ol(P.o,(i,k)=>`${esc(i.q)}<br>${esc(P.om[k].join(" / "))}${wl}`)}<h3>F. 造句</h3>${ol(P.m,i=>esc(i.q)+wl)}`;
+  n=1;
+  const as=`<h3>A</h3>${ol(P.a,i=>esc(clozeA(i)))}<h3>B</h3>${ol(P.b,i=>esc(i.en))}<h3>C</h3>${ol(P.p,i=>esc(clozeA(i)))}<h3>D</h3>${ol(P.x,i=>`${esc(i.a)} → ${esc(i.b)}`)}<h3>E</h3>${ol(P.o,i=>esc(i.a))}<h3>F</h3>${ol(P.m,i=>i.a.map(esc).join("<br>或 "))}`;
+  app.innerHTML=`<div class="row no"><label>範圍 <select id="unit" style="min-height:48px"><option value="all">Unit 3＋4</option><option value="3">Unit 3</option><option value="4">Unit 4</option></select></label><button id="again">換一份</button><button class="go" id="print">列印</button></div>
+  <div class="paper"><h2>English Test</h2><p>Name: ____________　Date: ____________　Score: ______ / 100</p>${qs}<div class="ans"><h2>答案卷</h2>${as}</div></div>`;
+  $("#unit").value=unit;
+}
+function prog(){
+  const logs=S.log.slice(-10).reverse(),d=n=>{const x=new Date(n*864e5);return`${x.getUTCFullYear()}/${x.getUTCMonth()+1}/${x.getUTCDate()}`};
+  app.innerHTML=`<section><h2>學會 ${ITEMS.filter(i=>st(i).done).length} 題，共 ${ITEMS.length} 題</h2><p>隔天以上連續答對 3 次，單字還要拼得出來，才算學會。</p></section>
+  <section><h2>最近練習</h2>${logs.length?`<ul class="list">${logs.map(l=>`<li><span>${d(l.d)}　${esc((CATS.find(c=>c.id==l.cat)||{n:"錯題練習"}).n)}</span><b>${+l.ok} / ${+l.n}</b></li>`).join("")}</ul>`:"<p>還沒有紀錄。</p>"}</section>
+  <section><h2>備份</h2><p style="margin-bottom:12px">進度只存在這個瀏覽器。清除瀏覽資料會不見，換電腦前先匯出。</p><div class="row"><button id="exp">匯出進度</button><label>匯入進度 <input type="file" id="imp" accept=".json"></label></div><p id="msg" role="status"></p></section>`;
+}
+/* ===== 操作 ===== */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset,Q=R&&R.list[R.p];
+  if(d.nav){view=d.nav;R=null;draw();scrollTo(0,0)}
+  else if(d.cat){build(d.cat);scrollTo(0,0)}
+  else if(d.say)say(d.say);
+  else if(d.opt)answer(Q.o[d.opt]);
+  else if(b.id=="next")next();
+  else if(b.id=="redo")start(wrongs().slice(0,12),"redo");
+  else if(b.id=="again"){makePaper();paper()}
+  else if(b.id=="print")print();
+  else if(b.id=="exp"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="english-practice-progress.json";a.click()}
+  else if(Q&&!R.fb){
+    if(d.tok){Q.u=$("#ans").value;Q.sel=+d.tok;quiz()}
+    if(d.pick){Q.pick.push(+d.pick);quiz()}
+    if(d.un){Q.pick.splice(+d.un,1);quiz()}
+    if("check" in d)answer(join(Q.pick.map(k=>Q.tk[k])));
+  }
+});
+document.addEventListener("submit",e=>{e.preventDefault();answer($("#ans").value)});
+document.addEventListener("change",async e=>{
+  if(e.target.id=="unit"){unit=e.target.value=="all"?"all":+e.target.value;makePaper();paper()}
+  if(e.target.id=="imp"){try{const x=JSON.parse(await e.target.files[0].text());if(!x.items||!Array.isArray(x.log))throw 0;S=x;save();prog();$("#msg").textContent="已匯入。"}catch(_){$("#msg").textContent="這個檔案不是進度備份，沒有匯入。"}}
+});
+window.__t={ITEMS,CATS,makeQ,norm,toks,join,BY,cloze:i=>i.s&&clozeA(i),get R(){return R},get S(){return S}};
+draw();
+}
+</script></body></html>
